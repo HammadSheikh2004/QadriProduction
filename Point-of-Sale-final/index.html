@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Point of Sale System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.18/dist/sweetalert2.min.css">
+</head>
+
+<body>
+    <div class="pos-app-container">
+
+        <div class="last-invoice-section">
+            <div class="last-invoice-box">
+                <span class="invoice-title">Last Invoice</span>
+                <span class="invoice-detail">Cash Paid: <span id="cashPaid">0</span></span>
+                <span class="invoice-detail">Cash Back: <span id="cashBack">0</span></span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="input-row-1">
+                <div class="input-group date-group">
+                    <input type="date" id="currentDate" class="date-input" tabindex="-1">
+                    <span class="date-calendar-icon"><i class="fas fa-calendar-alt"></i></span>
+                </div>
+                <div class="input-group client-group">
+                    <span class="input-label">Only Client</span>
+                    <select id="clientSelect" class="client-select" tabindex="-1">
+                        <option value="walking-customer">Mr. Walking Customer</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button class="btn btn-primary" id="newBtn">New</button>
+                <button class="btn btn-primary">Save</button>
+                <button class="btn btn-primary" id="ftBtn">FT(ItemList)</button>
+                <button class="btn btn-secondary">Previous</button>
+                <button class="btn btn-secondary" id="holdBtn">Hold # 0/1</button>
+                <button class="btn btn-secondary" id="nextBtn">Next</button>
+                <button class="btn btn-secondary">Cancel</button>
+                <button class="btn btn-secondary">Other Options</button>
+                <button class="btn btn-success-alt">Auto Qty</button>
+                <button class="btn btn-success-alt">Get Discount</button>
+                <button class="btn btn-success" id="addItemBtn"><i class="fas fa-plus-circle"></i> Add</button>
+                <button class="btn btn-danger" id="deleteAllItemsBtn"><i class="fas fa-minus-circle"></i>
+                    Delete</button>
+                <button class="btn btn-secondary">T.p</button>
+            </div>
+
+            <div class="remarks-section">
+                <input type="text" placeholder="Enter Remarks Here" class="remarks-input">
+            </div>
+
+            <div class="item-table-container">
+                <table class="item-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Barcode</th>
+                            <th>Item Name</th>
+                            <th>Price</th>
+                            <th>Qty/Wt</th>
+                            <th>Unit</th>
+                            <th>Amount</th>
+                            <th>Net Amount</th>
+                            <th class="action-column"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="app-footer-simple">
+            <div class="footer-total-box">
+                <span class="total-label-simple">Total Items</span>
+                <span class="total-value-simple" id="totalItems">0</span>
+            </div>
+            <div class="footer-total-box">
+                <span class="total-label-simple">T. Qty/Wt</span>
+                <span class="total-value-simple" id="totalQtyWt">0.00</span>
+            </div>
+            <div class="footer-total-box">
+                <span class="total-label-simple">Gross Amount</span>
+                <span class="total-value-simple" id="grossAmount">0.00</span>
+            </div>
+            <div class="footer-total-box net-amount-box">
+                <span class="total-label-simple">Net Amount</span>
+                <span class="total-value-simple net-amount-value" id="netAmount">0.00</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.18/dist/sweetalert2.all.min.js"></script>
+    <script src="disable-browser-tab.js"></script>
+
+
+    <script>
+        document.addEventListener('keydown', function (event) {
+            // F10 key (key = 'F10' OR keyCode = 121)
+            if (event.key === 'F10' || event.which === 121) {
+                event.preventDefault(); // Prevent browser default (if any)
+                window.location.href = '../client/pages/entry/sale_return/store.html';
+            }
+        });
+    </script>
+    <script>
+
+
+
+        function addRow() {
+            const tableBody = document.querySelector(".item-table tbody");
+            const row = document.createElement("tr");
+            row.innerHTML = `
+        <td class="serial-number">1</td>
+        <td><input type="text" class="barcode-input" /></td>
+        <td><select class="item-name-select"><option value="">Select Item</option></select></td>
+        <td><input type="text" class="price-input" readonly /></td>
+        <td><input type="number" class="qty-input" /></td>
+        <td><input type="text" class="unit-input" readonly /></td>
+        <td><span class="amount">0.00</span></td>
+        <td><span class="net-amount">0.00</span></td>
+        <td><button class="delete-btn">X</button></td>
+    `;
+            tableBody.appendChild(row);
+            updateSerialNumbers();
+            updateAllTotals();
+            
+            // Populate dropdown with products
+            const select = row.querySelector('.item-name-select');
+            fetch('get_all_products.php')
+                .then(res => res.text())
+                .then(text => {
+                    try {
+                        const products = JSON.parse(text);
+                        products.forEach(product => {
+                            const option = document.createElement('option');
+                            option.value = product.name;
+                            option.textContent = product.name;
+                            select.appendChild(option);
+                        });
+                    } catch (e) {
+                        console.error('Invalid JSON response:', text);
+                    }
+                });
+        }
+
+        function updateSerialNumbers() {
+            const rows = document.querySelectorAll('.item-table tbody tr');
+            rows.forEach((row, index) => {
+                const serialCell = row.querySelector('.serial-number');
+                if (serialCell) serialCell.textContent = index + 1;
+            });
+        }
+
+        function updateAllTotals() {
+            const rows = document.querySelectorAll('.item-table tbody tr');
+            let totalItems = rows.length;
+            let totalQtyWt = 0;
+            let grossAmount = 0;
+            
+            rows.forEach(row => {
+                const qty = parseFloat(row.querySelector('.qty-input')?.value) || 0;
+                const amount = parseFloat(row.querySelector('.amount')?.textContent) || 0;
+                totalQtyWt += qty;
+                grossAmount += amount;
+            });
+            
+            document.getElementById('totalItems').textContent = totalItems;
+            document.getElementById('totalQtyWt').textContent = totalQtyWt.toFixed(2);
+            document.getElementById('grossAmount').textContent = grossAmount.toFixed(2);
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const tableBody = document.querySelector(".item-table tbody");
+
+            // Set current date
+            document.getElementById('currentDate').value = new Date().toISOString().split('T')[0];
+
+            // Add one row on load
+            addRow();
+
+            // ✅ FIX: Make the Add button actually add rows
+            document.getElementById("addItemBtn").addEventListener("click", addRow);
+
+            // === Autocomplete and Fetch Product Data ===
+            tableBody.addEventListener("input", function (e) {
+                const row = e.target.closest("tr");
+
+                // Barcode input
+                if (e.target.classList.contains("barcode-input")) {
+                    const barcode = e.target.value;
+                    fetch(`get_product.php?barcode=${barcode}`)
+                        .then(res => res.text())
+                        .then(text => {
+                            try {
+                                const data = JSON.parse(text);
+                                if (data) {
+                                    row.querySelector(".item-name-select").value = data.name;
+                                    row.querySelector(".price-input").value = data.tp;
+                                    row.querySelector(".unit-input").value = data.unit;
+                                }
+                            } catch (e) {
+                                console.error('Invalid JSON response:', text);
+                            }
+                        });
+                }
+            });
+
+            // When item name dropdown changes
+            tableBody.addEventListener("change", function (e) {
+                const row = e.target.closest("tr");
+                if (e.target.classList.contains("item-name-select")) {
+                    const name = e.target.value;
+                    if (name) {
+                        fetch(`get_product.php?name=${name}`)
+                            .then(res => res.text())
+                            .then(text => {
+                                try {
+                                    const data = JSON.parse(text);
+                                    if (data) {
+                                        row.querySelector(".barcode-input").value = data.barcode;
+                                        row.querySelector(".price-input").value = data.tp;
+                                        row.querySelector(".unit-input").value = data.unit;
+                                    }
+                                } catch (e) {
+                                    console.error('Invalid JSON response:', text);
+                                }
+                            });
+                    }
+                }
+            });
+
+        });
+
+        // Add row  row using add button
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const tableBody = document.querySelector(".item-table tbody");
+
+            // Add one row on load
+            addRow();
+
+            document.getElementById("addItemBtn").addEventListener("click", addRow);
+
+            // Delete button event delegation
+            tableBody.addEventListener('click', function (event) {
+                if (event.target.classList.contains('delete-btn') || event.target.closest('.delete-btn')) {
+                    const btn = event.target.closest('.delete-btn');
+                    const row = btn.closest('tr');
+                    row.remove();
+                    updateSerialNumbers();
+                    updateAllTotals();
+                }
+            });
+
+            // rest of your existing code...
+
+
+        });
+
+
+
+        //  delete button
+
+        document.getElementById("deleteAllItemsBtn").addEventListener("click", () => {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'You are about to delete the entire list of items!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, delete all!',
+                cancelButtonText: 'No, cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const tableBody = document.querySelector(".item-table tbody");
+                    tableBody.innerHTML = '';  // Clear all rows
+                    updateAllTotals();
+                    Swal.fire('Deleted!', 'All rows have been deleted.', 'success');
+                }
+            });
+        });
+
+
+
+        // Saving data in table pos_items With enter key press
+
+
+
+
+
+        document.querySelector(".item-table tbody").addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+
+                const row = e.target.closest("tr");
+                if (!row) return;
+
+                const barcode = row.querySelector(".barcode-input")?.value.trim() || "";
+                const product_name = row.querySelector(".item-name-select")?.value.trim() || "";
+                const total_price = row.querySelector(".price-input")?.value || "0";
+                const qty = row.querySelector(".qty-input")?.value || "0";
+                const unit = row.querySelector(".unit-input")?.value.trim() || "";
+                const amount = row.querySelector(".amount")?.textContent || "0";
+                const net_amount = row.querySelector(".net-amount")?.textContent || "0";
+
+                if (!barcode && !product_name) return;
+
+                fetch('save_pos_item.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        barcode,
+                        product_name,
+                        total_price,
+                        qty,
+                        unit,
+                        amount,
+                        net_amount
+                    })
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === "success") {
+                            console.log("✅ Row saved successfully!");
+                        } else {
+                            console.warn("⚠️ Server Error:", data.message);
+                        }
+                    })
+                    .catch(err => console.error("❌ Fetch error:", err));
+            }
+
+        });
+
+        //  Focus = sign on quantity
+
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === '+' || event.key === '=') {
+                event.preventDefault();
+
+                // Find focused row
+                let focusedElement = document.activeElement;
+                let currentRow = focusedElement.closest('.item-table tbody tr');
+
+                // Fallback to first row if no row focused
+                if (!currentRow) {
+                    currentRow = document.querySelector('.item-table tbody tr');
+                }
+
+                if (currentRow) {
+                    const qtyInput = currentRow.querySelector('.qty-input');
+                    if (qtyInput) {
+                        qtyInput.focus();
+                        qtyInput.select();
+                    }
+                }
+            }
+        });
+
+        //  total amount calculate 
+
+
+        const tableBody = document.querySelector(".item-table tbody");
+
+        tableBody.addEventListener("input", function (e) {
+            const row = e.target.closest("tr");
+            if (!row) return;
+
+            if (e.target.classList.contains("qty-input") || e.target.classList.contains("price-input")) {
+                const price = parseFloat(row.querySelector(".price-input").value) || 0;
+                const qty = parseFloat(row.querySelector(".qty-input").value) || 0;
+
+                const amount = (price * qty).toFixed(2);
+                row.querySelector(".amount").textContent = amount;
+                updateAllTotals();
+            }
+        });
+
+        document.getElementById('newBtn').addEventListener('click', () => {
+            const tableBody = document.querySelector('.item-table tbody');
+            let focusedElement = document.activeElement;
+            let currentRow = focusedElement.closest('tr');
+
+            if (!currentRow) {
+                currentRow = tableBody.querySelector('tr');
+                if (!currentRow) {
+                    alert("No rows available.");
+                    return;
+                }
+                const firstInput = currentRow.querySelector('input, select, textarea');
+                if (firstInput) firstInput.focus();
+            }
+
+            // Collect row data
+            const barcode = currentRow.querySelector('.barcode-input').value.trim();
+            const name = currentRow.querySelector('.item-name-select').value.trim();
+            const price = currentRow.querySelector('.price-input').value.trim();
+            const qty = currentRow.querySelector('.qty-input').value.trim();
+            const unit = currentRow.querySelector('.unit-input').value.trim();
+            const amount = currentRow.querySelector('.amount').textContent.trim();
+            const netAmount = currentRow.querySelector('.net-amount').textContent.trim();
+
+            if (!name) {
+                alert("Product name is required.");
+                return;
+            }
+
+            // Send data to server to save in hold_items table
+            fetch('save_hold.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    barcode,
+                    name,
+                    price,
+                    qty,
+                    unit,
+                    amount,
+                    net_amount: netAmount
+                })
+            })
+                .then(res => res.text())
+                .then(response => {
+                    if (response === 'success') {
+                        // Remove row from table
+                        currentRow.remove();
+                        alert('Row held successfully!');
+                    } else {
+                        alert('Error: ' + response);
+                    }
+                })
+                .catch(err => alert('Fetch error: ' + err));
+        });
+
+
+
+        document.getElementById('holdBtn').addEventListener('click', () => {
+            const tableBody = document.querySelector('.item-table tbody');
+
+            fetch('get_held.php')
+                .then(res => res.json())
+                .then(data => {
+                    tableBody.innerHTML = ''; // Clear existing rows
+
+                    data.forEach((item, index) => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><input type="text" class="barcode-input" value="${item.barcode}" readonly /></td>
+                    <td><select class="item-name-select" disabled><option value="${item.name}">${item.name}</option></select></td>
+                    <td><input type="text" class="price-input" value="${item.price}" readonly /></td>
+                    <td><input type="number" class="qty-input" value="${item.qty}" readonly /></td>
+                    <td><input type="text" class="unit-input" value="${item.unit}" readonly /></td>
+                    <td><span class="amount">${item.amount}</span></td>
+                    <td><span class="net-amount">${item.net_amount}</span></td>
+                    <td></td>
+                `;
+                        tableBody.appendChild(row);
+                    });
+                })
+                .catch(err => alert('Fetch error: ' + err));
+        });
+
+
+        let heldItems = [];
+        let currentHoldIndex = -1;
+
+        document.getElementById('holdBtn').addEventListener('click', () => {
+            fetch('get_held.php')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.length === 0) {
+                        alert('No held items found.');
+                        return;
+                    }
+                    heldItems = data;
+                    currentHoldIndex = -1; // reset index
+                    alert('Hold items loaded. Click Next to view each item.');
+                })
+                .catch(err => alert('Fetch error: ' + err));
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (heldItems.length === 0) {
+                alert('No hold items loaded. Please click Hold first.');
+                return;
+            }
+
+            currentHoldIndex++;
+
+            if (currentHoldIndex >= heldItems.length) {
+                alert('No more held items.');
+                currentHoldIndex = heldItems.length - 1; // stay at last index
+                return;
+            }
+
+            showHoldItem(currentHoldIndex);
+        });
+
+        function showHoldItem(index) {
+            const tableBody = document.querySelector('.item-table tbody');
+            tableBody.innerHTML = ''; // clear existing rows
+
+            const item = heldItems[index];
+            const row = document.createElement('tr');
+            row.innerHTML = `
+        <td>1</td>
+        <td><input type="text" class="barcode-input" value="${item.barcode}" readonly /></td>
+        <td><select class="item-name-select" disabled><option value="${item.name}">${item.name}</option></select></td>
+        <td><input type="text" class="price-input" value="${item.price}" readonly /></td>
+        <td><input type="number" class="qty-input" value="${item.qty}" readonly /></td>
+        <td><input type="text" class="unit-input" value="${item.unit}" readonly /></td>
+        <td><span class="amount">${item.amount}</span></td>
+        <td><span class="net-amount">${item.net_amount}</span></td>
+        <td></td>
+    `;
+            tableBody.appendChild(row);
+        }
+
+        document.getElementById('ftBtn').addEventListener('click', () => {
+            fetch('get_all_products.php')
+                .then(res => res.json())
+                .then(data => {
+                    const tableBody = document.querySelector('.item-table tbody');
+                    tableBody.innerHTML = ''; // Clear old rows
+
+                    data.forEach((item, index) => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><input type="text" class="barcode-input" value="${item.barcode}" readonly /></td>
+                    <td><select class="item-name-select" disabled><option value="${item.name}">${item.name}</option></select></td>
+                    <td><input type="text" class="price-input" value="${item.price}" readonly /></td>
+                    <td><input type="number" class="qty-input" value="1" /></td>
+                    <td><input type="text" class="unit-input" value="${item.unit}" readonly /></td>
+                    <td><span class="amount">${parseFloat(item.price).toFixed(2)}</span></td>
+                    <td><span class="net-amount">${parseFloat(item.price).toFixed(2)}</span></td>
+                    <td><button class="delete-btn">X</button></td>
+                `;
+                        tableBody.appendChild(row);
+                    });
+                })
+                .catch(err => {
+                    alert("Error loading product list: " + err);
+                });
+        });
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const tableBody = document.querySelector('.item-table tbody');
+
+            tableBody.addEventListener('focusin', function (e) {
+                const row = e.target.closest('tr');
+                if (row) {
+                    // Remove highlight from all rows
+                    tableBody.querySelectorAll('tr').forEach(tr => tr.classList.remove('highlighted-row'));
+                    // Add highlight to current row
+                    row.classList.add('highlighted-row');
+                }
+            });
+
+            tableBody.addEventListener('focusout', function (e) {
+                // Optional: remove highlight when input loses focus
+                // e.target.closest('tr')?.classList.remove('highlighted-row');
+            });
+        });
+
+
+
+
+
+    </script>
+
+
+
+
+</body>
+
+</html>

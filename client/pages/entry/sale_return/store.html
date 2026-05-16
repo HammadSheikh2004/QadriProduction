@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sale Return Interface</title>
+    <link rel="stylesheet" href="storestyle.css" />
+  </head>
+  <body>
+    <div class="form-section">
+      <div class="left-section">
+        <h3>Return Information:</h3>
+        <div class="form-row">
+  <label>
+    Date: 
+    <input type="Date" placeholder="mm/dd/yyyy" style=" background-color: rgb(233, 230, 230); color:rgb(163, 159, 159)" />
+  </label>
+
+  <label style="color: rgb(206, 73, 73);">
+  Only Client: 
+  <input type="text" value="Mr. Walking Customer"
+    style="background-color: rgb(145, 149, 150);
+;
+
+           color: rgb(252, 251, 251);
+           padding: 5px;
+           border: 1px solid #ccc;
+           border-radius: 4px;" />
+</label>
+</div>
+
+        <div class="form-buttons">
+          <button>New</button>
+          <button>Save</button>
+          <button>Cancel</button>
+          <button>Previous</button>
+          <button>Hold 0/56</button>
+          <button>Next</button>
+        </div>
+       
+      </div>
+      <div class="right-section">
+  <h3 style="margin-left: 15%;">Sale Information:</h3>
+     <div class="sale-info-row">
+  <label>
+    Sale Invoice #: 
+    <input type="text" placeholder="" />
+  </label>
+
+  <label>
+    Year:
+    <input type="text" value="2025" />
+  </label>
+
+  <label>
+    Month:
+    <select>
+      <option>June</option>
+      <option>January</option>
+      <option>February</option>
+      <option>March</option>
+      <option>April</option>
+      <option>May</option>
+      <option>June</option>
+      <option>July</option>
+      <option>August</option>
+      <option>September</option>
+      <option>October</option>
+      <option>November</option>
+      <option>December</option>
+    </select>
+     
+  </label>
+</div>
+<div class="action-buttons">
+         <button class="add">Add</button>
+         <button class="delete">Delete</button>
+       </div>
+      </div>
+    </div>
+    </div>
+    <div class="remarks">
+      <label>Remarks: <input type="text" name="" id=""></label>
+   
+    <table>
+      <thead>
+        <tr>
+          <th>
+          <div class="header">
+      <span class="title">PRODUCT PRICE INQUIRY</span>
+    </div>
+</th>
+          <th>Barcode</th>
+          <th>Item Name</th>
+          <th>Price</th>
+          <th>Qty/Wt</th>
+          <th>Unit</th>
+          <th>Amount</th>
+          <th>Disc. %</th>
+          <th>Disc. Per Unit</th>
+          <th>Disc. Amt</th>
+          <th>Net Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td colspan="10">&nbsp;</td>
+        </tr>
+      </tbody>
+       <tr>
+        <td><div class="dropdown">
+  <button onclick="myFunction()" class="dropbtn">Dropdown</button>
+  <div id="myDropdown" class="dropdown-content">
+    <input type="text" placeholder="Search.." id="myInput" onkeyup="filterFunction()">
+    <a href="#about">About</a>
+    <a href="#base">Base</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact">Contact</a>
+    <a href="#custom">Custom</a>
+    <a href="#support">Support</a>
+    <a href="#tools">Tools</a>
+  </div>
+</div></td>
+      <td><input type="text" /></td>
+      <td><input type="text" /></td>
+      <td><input type="number" /></td>
+      <td><input type="number" /></td>
+      <td><input type="text" /></td>
+      <td><input type="number" /></td>
+      <td><input type="number" /></td>
+      <td><input type="number" /></td>
+      <td><input type="number" /></td>
+      <td><input type="number" /></td>
+      </tr>
+  </tbody>
+    </table>
+     </div>
+    <footer>
+      <div>Total Items: <input type="text" /></div>
+      <div>Total Qty/Wt: <input type="text" /></div>
+      <div>Item Disc.: <input type="text" /></div>
+      <div>Inv. Disc %: <input type="text" /></div>
+      <div>Inv. Disc Amt.: <input type="text" /></div>
+      <div>T. Disc Amt.: <input type="text" /></div>
+      <div class="net-amount">Net Amount:</div>
+      <div class="footer-info">
+        <span class="BE">B&nbsp;E</span>
+        <span class="branch">Branch: QADRI.25</span>
+        <span class="user">User: 🙂 (Billing Agent)</span>
+        <span class="wasif">Wasif</span>
+      </div>
+    </footer>
+  <script src="dropdown.js"></script>
+  </body>
+</html>

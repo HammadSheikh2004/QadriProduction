@@ -1,0 +1,104 @@
+[2025-01-22 09:21:46] Request received
+[2025-01-22 09:21:46] POST data: Array
+(
+    [zoneId] => Zone-0001
+    [zoneName] => Hyderabad
+)
+
+[2025-01-22 09:21:46] Zone ID: Zone-0001
+[2025-01-22 09:21:46] Zone Name: Hyderabad
+[2025-01-22 09:21:46] Attempting database connection
+[2025-01-22 09:21:46] Database connection successful
+[2025-01-22 09:21:46] Transaction started
+[2025-01-22 09:21:46] SELECT statement prepared
+[2025-01-22 09:21:46] SELECT query executed
+[2025-01-22 09:21:46] New zone - preparing INSERT
+[2025-01-22 09:21:46] INSERT statement prepared
+[2025-01-22 09:21:46] Query execution result: success
+[2025-01-22 09:21:46] Transaction committed
+[2025-01-22 09:21:46] Database connection closed
+[2025-01-22 09:21:46] Final response: Array
+(
+    [success] => 1
+    [message] => Zone saved successfully.
+    [debug] => Array
+        (
+        )
+
+)
+
+[2025-01-22 09:51:02] Request received
+[2025-01-22 09:51:02] POST data: Array
+(
+    [zoneId] => 
+    [zoneName] => Hyderabad
+    [areaName] => Latifabad
+)
+
+[2025-01-22 09:51:02] Zone ID: 
+[2025-01-22 09:51:02] Zone Name: Hyderabad
+[2025-01-22 09:51:02] Area Name: Latifabad
+[2025-01-22 09:51:02] Error: Zone ID, Zone Name, and Area Name are required.
+[2025-01-22 09:51:02] Stack trace: #0 {main}
+[2025-01-22 09:51:02] Final response: Array
+(
+    [success] => 
+    [message] => Zone ID, Zone Name, and Area Name are required.
+    [debug] => Array
+        (
+            [error] => Zone ID, Zone Name, and Area Name are required.
+            [trace] => #0 {main}
+        )
+
+)
+
+[2025-01-22 09:51:09] Request received
+[2025-01-22 09:51:09] POST data: Array
+(
+    [zoneId] => 
+    [zoneName] => Hyderabad
+    [areaName] => Latifabad
+)
+
+[2025-01-22 09:51:09] Zone ID: 
+[2025-01-22 09:51:09] Zone Name: Hyderabad
+[2025-01-22 09:51:09] Area Name: Latifabad
+[2025-01-22 09:51:09] Error: Zone ID, Zone Name, and Area Name are required.
+[2025-01-22 09:51:09] Stack trace: #0 {main}
+[2025-01-22 09:51:09] Final response: Array
+(
+    [success] => 
+    [message] => Zone ID, Zone Name, and Area Name are required.
+    [debug] => Array
+        (
+            [error] => Zone ID, Zone Name, and Area Name are required.
+            [trace] => #0 {main}
+        )
+
+)
+
+[2025-01-22 09:51:16] Request received
+[2025-01-22 09:51:16] POST data: Array
+(
+    [zoneId] => 
+    [zoneName] => Hyderabad
+    [areaName] => Latifabad
+)
+
+[2025-01-22 09:51:16] Zone ID: 
+[2025-01-22 09:51:16] Zone Name: Hyderabad
+[2025-01-22 09:51:16] Area Name: Latifabad
+[2025-01-22 09:51:16] Error: Zone ID, Zone Name, and Area Name are required.
+[2025-01-22 09:51:16] Stack trace: #0 {main}
+[2025-01-22 09:51:16] Final response: Array
+(
+    [success] => 
+    [message] => Zone ID, Zone Name, and Area Name are required.
+    [debug] => Array
+        (
+            [error] => Zone ID, Zone Name, and Area Name are required.
+            [trace] => #0 {main}
+        )
+
+)
+

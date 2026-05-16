@@ -1,0 +1,120 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+    padding: 20px;
+}
+.container {
+    background: #edeaea;
+    padding: 20px;
+    border-radius: 8px;
+    width: 800px;
+    margin: auto;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+label {
+    display: block;
+}
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.category-container {
+    display: flex;
+    align-items: center;
+}
+.add-category {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 4px;
+}
+.button-group button {
+    background-color: rgb(7, 166, 7);
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 15%;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.button-group button:hover {
+    opacity: 0.8;
+}
+.category-list {
+    margin-top: 20px;
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th {
+    background-color: rgb(7, 166, 7);
+    color: white;
+    padding: 8px;
+    text-align: left;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+.button-group button {
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+.button-group button[name="btn_add"] {
+    background-color: #28a745;
+    color: white;
+}
+
+.button-group button[name="btn_edit"] {
+    background-color: #007bff;
+    color: white;
+}
+
+.button-group button:hover {
+    opacity: 0.8;
+}
+
+.category-list a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 6px 12px;
+    margin: 3px;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: 0.3s ease-in-out;
+}
+
+.category-list a[href*="edit_id"] {
+    background-color:#28a745;
+    color: rgb(255, 255, 255);
+    border: 1px solid #000000;
+}
+
+.category-list a[href*="delete_id"] {
+    background-color: #dc3545;
+    color: white;
+    border: 1px solid #000000;
+}
+
+.category-list a:hover {
+    filter: brightness(90%);
+}

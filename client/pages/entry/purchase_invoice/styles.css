@@ -1,0 +1,1263 @@
+/* Base styles with updated color palette */
+:root {
+  --primary: #3b82f6;
+  --primary-dark: #1d4ed8;
+  --secondary: #6366f1;
+  --secondary-dark: #4f46e5;
+  --accent: #38a169;
+  --accent-dark: #2f855a;
+  --bg-light: #f5f9ff;
+  --bg-container: #ffffff;
+  --bg-input: #f8fafc;
+  --bg-input-focus: #ffffff;
+  --bg-header: #e7f0fe;
+  --text-dark: #1e293b;
+  --text-medium: #4a5568;
+  --text-light: #64748b;
+  --border: #cbd5e1;
+  --border-hover: #94a3b8;
+  --border-focus: #93c5fd;
+  --input-shadow: rgba(0, 0, 0, 0.05);
+  --shadow: rgba(59, 130, 246, 0.1);
+  --row-hover: #f0f7ff;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-light);
+  margin: 0;
+  padding: 20px;
+  color: var(--text-dark);
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Main container styles */
+form {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Main content layout */
+.main-content {
+  position: relative;
+  margin-bottom: 40px;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Section containers */
+div {
+  background: var(--bg-container);
+  border-radius: 10px;
+  box-shadow: 0 4px 15px var(--shadow);
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+
+/* Invoice details section */
+.invoice-details {
+  width: 75%;
+  background: var(--bg-container);
+}
+
+.invoice-details h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+/* Vendor Balance Container Styling */
+.vendor-balance-container {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 20px;
+  vertical-align: middle;
+}
+
+.vendor-balance-container label {
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-right: 10px;
+  color: #333;
+}
+
+.vendor-balance-container input {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  font-size: 0.9rem;
+  width: 120px;
+  font-weight: bold;
+  padding: 2px 4px;
+  transition: all 0.3s ease;
+}
+
+.vendor-balance-container input:focus {
+  outline: none;
+  border-bottom: 1px solid #3b82f6;
+}
+
+.vendor-balance-container #vendor-balance-label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-right: 5px;
+  color: #444;
+}
+
+.vendor-balance-container #vendor-balance {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* Section styles */
+section {
+  margin-bottom: 30px;
+  padding: 20px;
+  border-radius: 10px;
+  border-top: 4px solid var(--primary);
+}
+
+/* Headings */
+h2 {
+  color: var(--primary-dark);
+  font-size: 24px;
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Form layout */
+section > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 15px 0;
+  padding: 0;
+  box-shadow: none;
+  border: none;
+}
+
+/* Payment section styles */
+.payment-section {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22%;
+  z-index: 5;
+  background: var(--bg-container);
+  border-top: 4px solid var(--accent);
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.payment-section h2 {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  font-size: 16px;
+  color: var(--accent-dark);
+  border-bottom-color: var(--border);
+}
+
+.payment-section > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  border: none;
+  box-shadow: none;
+}
+
+.payment-section label {
+  color: var(--accent-dark);
+  font-weight: 600;
+  margin-bottom: 2px;
+  font-size: 12px;
+}
+
+.payment-section input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  font-weight: 500;
+  box-shadow: 0 1px 3px var(--input-shadow);
+  padding: 6px 8px;
+  height: 30px;
+}
+
+.compact-payment-grid {
+  padding: 5px !important;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px !important;
+}
+
+.compact-payment-grid > div {
+  margin-bottom: 0;
+  padding: 0;
+  box-shadow: none;
+  border: none;
+  background: transparent;
+}
+
+.payment-section input:read-only {
+  background-color: #eef7f2;
+  border-left: 4px solid var(--accent);
+  border-color: #d1d5db;
+}
+
+/* Label styles */
+label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--text-medium);
+  font-size: 14px;
+}
+
+/* Form fields - Updated with more visible borders */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  background: var(--bg-input);
+  box-sizing: border-box;
+  color: var(--text-dark);
+  box-shadow: 0 1px 3px var(--input-shadow);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--border-hover);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  background: var(--bg-input-focus);
+}
+
+input:read-only,
+input:disabled,
+textarea:read-only {
+  background-color: #f0f4f8;
+  border-left: 3px solid var(--primary);
+  border-color: #d1d5db;
+  cursor: not-allowed;
+  color: var(--text-medium);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Buttons and navigation */
+div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  margin-bottom: 20px;
+  background: linear-gradient(to right, var(--bg-header), var(--bg-container));
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+a:first-child {
+  background-color: var(--primary);
+  color: white;
+  border: 1px solid var(--primary-dark);
+}
+
+a:last-child {
+  background-color: var(--accent);
+  color: white;
+  border: 1px solid var(--accent-dark);
+}
+
+a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+svg {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+
+/* Table container */
+.table-container {
+  overflow-x: auto;
+  background-color: var(--bg-container);
+  border-radius: 10px;
+  box-shadow: 0 4px 15px var(--shadow);
+  padding: 5px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+
+/* Table styles - Enhanced with more responsive headers */
+table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+th {
+  background-color: var(--bg-header);
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-align: left;
+  padding: 14px 10px;
+  border-bottom: 2px solid var(--primary);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+td {
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  border-bottom: 1px solid #cbd5e1;
+  vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+  background-color: rgba(245, 249, 255, 0.5);
+}
+
+tbody tr:hover {
+  background-color: var(--row-hover);
+}
+
+/* Table inputs - Enhanced borders */
+table input {
+  min-width: 60px;
+  width: 100%;
+  padding: 8px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px var(--input-shadow);
+}
+
+table select {
+  min-width: 100px;
+  width: 100%;
+  padding: 8px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px var(--input-shadow);
+}
+
+/* Column-specific styling with enhanced borders */
+table td:nth-child(1) input { 
+  width: 50px; 
+  text-align: center;
+  font-weight: bold;
+  background-color: #f0f4f8;
+  border-left: 2px solid var(--primary);
+}
+
+table td:nth-child(2) input,
+table td:nth-child(3) input { 
+  width: 100px; 
+  background-color: #f8fbff;
+  border-left: 2px solid #cbd5e1;
+}
+
+table td:nth-child(4) input { 
+  width: 120px;
+  border-left: 2px solid #cbd5e1; 
+}
+
+table td:nth-child(5) select,
+table td:nth-child(6) select { 
+  width: 150px; 
+  background-color: #f5f9ff;
+  border-left: 2px solid var(--primary);
+}
+
+table td:nth-child(8) input,
+table td:nth-child(9) input,
+table td:nth-child(10) input,
+table td:nth-child(11) input,
+table td:nth-child(12) input { 
+  width: 60px; 
+}
+
+table td:nth-child(13) input,
+table td:nth-child(14) input { 
+  width: 80px; 
+}
+
+table td:nth-child(15) input { 
+  width: 100px; 
+  background-color: #f0fff4;
+  border-left: 2px solid var(--accent);
+}
+
+table td:nth-child(16) input { 
+  width: 80px;
+  background-color: #fff8f0;
+  border-left: 2px solid #f59e0b;
+}
+
+table td:nth-child(17) input,
+table td:nth-child(18) input { 
+  width: 80px; 
+  background-color: #fff0f0;
+  border-left: 2px solid #ef4444;
+}
+
+table td:nth-child(19) input { 
+  width: 80px; 
+  background-color: #f0fff4;
+  font-weight: bold;
+  border-left: 2px solid var(--accent);
+}
+
+/* Action buttons */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  background: linear-gradient(to right, var(--bg-container), var(--bg-header), var(--bg-container));
+  border-radius: 10px;
+  box-shadow: 0 4px 15px var(--shadow);
+  border: 1px solid var(--border);
+}
+
+button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+button[type="submit"] {
+  background: linear-gradient(to right, var(--primary), var(--primary-dark));
+  color: white;
+  border: 1px solid var(--primary-dark);
+}
+
+button[type="button"] {
+  background: linear-gradient(to right, var(--secondary), var(--secondary-dark));
+  color: white;
+  border: 1px solid var(--secondary-dark);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Scanner input styling */
+#scanner-input {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Readonly input styling - updated */
+.bg-gray-100 {
+  background-color: #f0f4f8;
+  border-color: #d1d5db;
+}
+
+/* Select2 custom styling */
+.select2-container--default .select2-selection--single {
+  height: 40px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--bg-input);
+  box-shadow: 0 1px 3px var(--input-shadow);
+  display: flex;
+  align-items: center;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 38px;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  line-height: 28px;
+  color: var(--text-dark);
+  font-size: 14px;
+}
+
+.select2-dropdown {
+  border-color: var(--border-focus);
+  box-shadow: 0 4px 12px var(--shadow);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.select2-search--dropdown .select2-search__field {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: var(--primary);
+}
+
+.select2-container--default .select2-results__option[aria-selected=true] {
+  background-color: var(--bg-header);
+  color: var(--primary-dark);
+}
+
+/* Responsive adjustments for Select2 */
+@media (max-width: 768px) {
+  .select2-container--default .select2-selection--single {
+    height: 36px;
+    padding: 3px;
+  }
+
+  .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 34px;
+  }
+  
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 24px;
+    font-size: 13px;
+  }
+
+  .vendor-balance-container {
+    margin-left: 10px;
+  }
+  
+  .vendor-balance-container #vendor-balance-label,
+  .vendor-balance-container #vendor-balance {
+    font-size: 0.7rem;
+  }
+}
+
+/* Stock status indicators */
+.stock-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 5px;
+  white-space: nowrap;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.stock-status-in {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+  border: 1px solid var(--success);
+}
+
+.stock-status-low {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+  border: 1px solid var(--warning);
+}
+
+.stock-status-out {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--error);
+  border: 1px solid var(--error);
+}
+
+.tr-stock-warning {
+  animation: pulseWarning 2s infinite;
+}
+
+.tr-stock-error {
+  animation: pulseError 2s infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulseWarning {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(245, 158, 11, 0.05); }
+}
+
+@keyframes pulseError {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(239, 68, 68, 0.05); }
+}
+
+/* Stock tooltip styles */
+.stock-tooltip {
+  position: absolute;
+  background-color: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  font-size: 12px;
+  z-index: 100;
+  max-width: 200px;
+  display: none;
+}
+
+/* Barcode Scanner Section */
+.barcode-scanner-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--bg-container);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px var(--shadow);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+}
+
+.barcode-scanner-section .barcode-field,
+.barcode-scanner-section .qrcode-field {
+  flex: 1;
+  max-width: 300px; /* Limit the width of each field */
+}
+
+.barcode-scanner-section label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.barcode-scanner-section input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: var(--bg-input);
+  transition: all 0.3s ease;
+}
+
+.barcode-scanner-section input:hover {
+  border-color: var(--border-hover);
+}
+
+.barcode-scanner-section input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+  background-color: var(--bg-input-focus);
+}
+
+.barcode-field input {
+  border-left: 4px solid var(--primary);
+}
+
+.qrcode-field input {
+  border-left: 4px solid var(--secondary);
+}
+
+@media (max-width: 768px) {
+  .barcode-scanner-section {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1440px) {
+  form {
+    max-width: 95%;
+  }
+  
+  .payment-section {
+    width: 25%;
+  }
+  
+  .invoice-details {
+    width: 72%;
+  }
+}
+
+@media (max-width: 1280px) {
+  body {
+    padding: 10px;
+  }
+  
+  .main-content {
+    display: block;
+  }
+
+  .invoice-details {
+    width: 100%;
+  }
+  
+  .payment-section {
+    position: static;
+    width: auto;
+    margin-top: 20px;
+    margin-bottom: 30px;
+  }
+  
+  section > div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  table th, table td {
+    padding: 6px 8px;
+  }
+  
+  /* Table header adjustments */
+  table th {
+    font-size: 13px;
+    padding: 12px 6px;
+  }
+}
+
+@media (max-width: 992px) {
+  body {
+    padding: 8px;
+  }
+  
+  section > div {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  
+  .payment-section > div {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  section {
+    padding: 15px;
+  }
+  
+  h2 {
+    font-size: 20px;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+  
+  input, select, textarea {
+    padding: 8px;
+  }
+  
+  .table-container {
+    padding: 0;
+    margin-bottom: 15px;
+    overflow-x: auto;
+  }
+  
+  table th {
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+    padding: 10px 6px;
+  }
+  
+  /* Only hide barcode and QR code columns at this breakpoint */
+  table td:nth-child(2), /* Bar Code */
+  table td:nth-child(3), /* QR Code */
+  table th:nth-child(2), /* Bar Code header */
+  table th:nth-child(3)  /* QR Code header */ {
+    display: none;
+  }
+  
+  .action-buttons {
+    padding: 15px;
+  }
+  
+  button {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+
+  /* Vendor balance adjustments for tablets */
+  .vendor-balance-container {
+    display: block;
+    margin-top: 10px;
+    margin-left: 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 5px;
+    font-size: 14px;
+  }
+  
+  form {
+    max-width: 100%;
+    padding: 0 5px;
+  }
+  
+  section > div {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .payment-section > div {
+    grid-template-columns: 1fr;
+  }
+  
+  div:first-child {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 10px;
+  }
+  
+  div:first-child a {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 5px;
+  }
+  
+  input, select, textarea {
+    padding: 8px;
+    font-size: 14px;
+  }
+  
+  label {
+    margin-bottom: 4px;
+  }
+  
+  /* Table adjustments for mobile */
+  .table-container {
+    margin: 0 -5px 15px;
+    border-radius: 8px;
+  }
+  
+  table {
+    width: 100%;
+    font-size: 12px;
+  }
+  
+  table th {
+    padding: 8px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60px;
+  }
+  
+  table td {
+    padding: 5px;
+  }
+  
+  /* Ensure only barcode, QR code, and code columns are hidden */
+  table td:nth-child(2), /* Bar Code */
+  table td:nth-child(3), /* QR Code */
+  table td:nth-child(5), /* Code */
+  table th:nth-child(2), /* Bar Code header */
+  table th:nth-child(3), /* QR Code header */
+  table th:nth-child(5)  /* Code header */ {
+    display: none;
+  }
+  
+  table input, table select {
+    padding: 4px;
+    font-size: 12px;
+    min-width: 50px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 10px;
+  }
+  
+  button {
+    width: 100%;
+    padding: 12px 0;
+  }
+
+  /* Scanner section adjustments */
+  .barcode-scanner-section {
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px 10px;
+  }
+
+  .barcode-scanner-section .barcode-field,
+  .barcode-scanner-section .qrcode-field {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  body {
+    padding: 3px;
+  }
+  
+  form {
+    padding: 0;
+  }
+  
+  h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+  
+  section {
+    padding: 12px 8px;
+    margin-bottom: 20px;
+  }
+  
+  div {
+    padding: 15px 10px;
+  }
+  
+  /* Table adjustments for small mobile */
+  table {
+    font-size: 11px;
+  }
+  
+  table th {
+    padding: 6px 3px;
+    font-size: 10px;
+    max-width: 45px;
+  }
+  
+  /* Additional columns to hide on small screens */
+  table td:nth-child(2), /* Bar Code */
+  table td:nth-child(3), /* QR Code */
+  table td:nth-child(5), /* Code */
+  table td:nth-child(8), /* Discount % */
+  table td:nth-child(11), /* VAT % */
+  table th:nth-child(2), /* Bar Code header */
+  table th:nth-child(3), /* QR Code header */
+  table th:nth-child(5), /* Code header */
+  table th:nth-child(8), /* Discount % header */
+  table th:nth-child(11) /* VAT % header */ {
+    display: none;
+  }
+  
+  table input, table select {
+    padding: 3px;
+    font-size: 11px;
+    min-width: 40px;
+  }
+  
+  /* Adjust label and input sizes */
+  label {
+    font-size: 12px;
+  }
+  
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  input[type="tel"],
+  select,
+  textarea {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+  
+  /* Compact payment section */
+  .payment-section {
+    padding: 12px 8px;
+  }
+  
+  .payment-section h2 {
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  
+  .payment-section label {
+    font-size: 11px;
+  }
+  
+  .payment-section input {
+    height: 28px;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  
+  /* Make vendor balance more compact */
+  .vendor-balance-container {
+    padding: 5px 0;
+  }
+  
+  .vendor-balance-container label,
+  .vendor-balance-container #vendor-balance-label {
+    font-size: 11px;
+  }
+  
+  .vendor-balance-container input,
+  .vendor-balance-container #vendor-balance {
+    font-size: 11px;
+    width: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0;
+  }
+  
+  h2 {
+    font-size: 16px;
+    text-align: center;
+  }
+  
+  section {
+    padding: 10px 5px;
+    border-radius: 8px;
+  }
+  
+  .table-container {
+    border-radius: 6px;
+    margin: 0 0 12px;
+    padding: 2px;
+  }
+  
+  table {
+    font-size: 10px;
+  }
+  
+  table th {
+    padding: 6px 2px;
+    font-size: 9px;
+    max-width: 35px;
+    border-bottom: 1px solid var(--primary);
+  }
+  
+  table td {
+    padding: 3px 2px;
+  }
+  
+  /* Additional columns to hide on very small screens */
+  table td:nth-child(2), /* Bar Code */
+  table td:nth-child(3), /* QR Code */
+  table td:nth-child(5), /* Code */
+  table td:nth-child(8), /* Discount % */
+  table td:nth-child(11), /* VAT % */
+  table td:nth-child(13), /* Discount Amount */
+  table th:nth-child(2), /* Bar Code header */
+  table th:nth-child(3), /* QR Code header */
+  table th:nth-child(5), /* Code header */
+  table th:nth-child(8), /* Discount % header */
+  table th:nth-child(11), /* VAT % header */
+  table th:nth-child(13) /* Discount Amount header */ {
+    display: none;
+  }
+  
+  table input, 
+  table select {
+    padding: 2px;
+    font-size: 10px;
+    min-width: 30px;
+  }
+  
+  /* Specialized column widths for extreme small screens */
+  table td:nth-child(1) input { width: 25px; }
+  table td:nth-child(4) input { width: 80px; }
+  table td:nth-child(6) select { width: 70px; }
+  table td:nth-child(7) input { width: 35px; }
+  table td:nth-child(9) input, 
+  table td:nth-child(10) input { width: 35px; }
+  table td:nth-child(15) input, 
+  table td:nth-child(16) input { width: 40px; }
+  
+  /* Additional UI adjustments */
+  .action-buttons {
+    padding: 10px 5px;
+    gap: 8px;
+  }
+  
+  button {
+    padding: 10px 0;
+    font-size: 14px;
+  }
+  
+  div:first-child {
+    padding: 10px 5px;
+  }
+}
+
+/* Orientation-specific adjustments for mobile */
+@media (max-width: 896px) and (orientation: landscape) {
+  body {
+    padding: 5px 10px;
+  }
+  
+  .main-content {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .invoice-details {
+    width: 100%;
+  }
+  
+  .payment-section {
+    position: static;
+    width: 100%;
+    margin: 0 0 20px;
+  }
+  
+  .payment-section > div {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  
+  /* Better table layout for landscape */
+  table th {
+    padding: 8px 5px;
+    font-size: 11px;
+  }
+  
+  /* Only hide barcode columns in landscape */
+  table td:nth-child(2), /* Bar Code */
+  table td:nth-child(3), /* QR Code */
+  table th:nth-child(2), /* Bar Code header */
+  table th:nth-child(3) /* QR Code header */ {
+    display: none;
+  }
+  
+  /* Show code column in landscape */
+  table td:nth-child(5), 
+  table th:nth-child(5) {
+    display: table-cell;
+  }
+  
+  /* Form layout for landscape */
+  section > div {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+}
+
+/* Small laptop specific optimizations */
+@media (min-width: 993px) and (max-width: 1366px) {
+  .invoice-details {
+    width: 70%;
+  }
+  
+  .payment-section {
+    width: 28%;
+  }
+  
+  /* Better form layout for small laptops */
+  section > div {
+    gap: 12px;
+  }
+  
+  /* Optimize table layout for small laptops */
+  table th, table td {
+    padding: 8px 6px;
+  }
+  
+  table input, table select {
+    font-size: 13px;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .table-container {
+    overflow: visible;
+    page-break-inside: avoid;
+  }
+  
+  input, select, textarea {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+  
+  div:first-child,
+  .action-buttons {
+    display: none;
+  }
+  
+  table {
+    font-size: 9pt;
+    width: 100%;
+  }
+  
+  th, td {
+    padding: 2mm;
+  }
+  
+  table th {
+    font-size: 8pt;
+    padding: 2mm;
+    background-color: #f0f0f0 !important;
+    color: black !important;
+    border-bottom: 0.5pt solid black;
+    page-break-inside: avoid;
+  }
+  
+  table th {
+    display: table-cell !important;
+  }
+  
+  table th::after {
+    display: none !important;
+  }
+  
+  table th {
+    font-size: 8pt !important;
+  }
+  
+  /* Show all headers when printing, regardless of screen size */
+  table th {
+    display: table-cell !important;
+    font-size: 8pt !important;
+  }
+  
+  /* Remove any responsive text replacements */
+  table th::after {
+    display: none !important;
+  }
+}

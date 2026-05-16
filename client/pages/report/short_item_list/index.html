@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item List Form</title>
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Main Container */
+        .container {
+            width: 80%;
+            max-width: 1200px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        /* Heading Styles */
+        h1,
+        h3 {
+            text-align: center;
+            font-size: 24px;
+            color: #4A90E2;
+            margin-bottom: 20px;
+        }
+
+        /* Form Section Styles */
+        fieldset {
+            border: 2px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            font-size: 22px;
+            color: #4A90E2;
+            font-weight: bold;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* Add Item Button Styles */
+        button {
+            background-color: #4A90E2;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .dashboard {
+            background-color: #16181a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .dashboard:hover {
+            background-color: #424242;
+        }
+
+        button:hover {
+            background-color: #357ABD;
+        }
+
+        /* Print Styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #itemForm,
+            #itemForm * {
+                visibility: visible;
+            }
+
+            #itemForm {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Main Form -->
+        <form action="#" method="post" id="itemForm">
+            <fieldset>
+                <legend>Item List</legend>
+                <table class="table-auto">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Item Name</th>
+                            <th>Required Qty</th>
+                            <th>Stock Qty</th>
+                            <th>Short Qty</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemTableBody">
+                        <!-- Data will be populated dynamically -->
+                    </tbody>
+                </table>
+            </fieldset>
+
+            <button type="button" onclick="generateReport()">Generate Report</button>
+            <button type="button" class="dashboard" onclick="goToDashboard()">Dashboard</button>
+        </form>
+    </div>
+
+    <script>
+        function goToDashboard() {
+            window.location.href = '../../dashboard/dashboard.php'; // Adjust the path as necessary
+        }
+        // Function to fetch and load data from products table
+        async function loadProductData() {
+            try {
+                const response = await fetch('./api.php');
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                const products = await response.json();
+                const tableBody = document.getElementById('itemTableBody');
+                tableBody.innerHTML = '';
+
+                if (products.error) {
+                    throw new Error(products.message || 'Unknown error occurred');
+                }
+
+                if (!Array.isArray(products)) {
+                    throw new Error('Invalid data format received');
+                }
+
+                products.forEach((product, index) => {
+                    const row = document.createElement('tr');
+                    const stockQty = parseFloat(product.stock_qty) || 0;
+                    const requiredQty = parseFloat(product.required_qty) || 0;
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${product.name || 'N/A'}</td>
+                        <td>${requiredQty}</td>
+                        <td>${stockQty}</td>
+                        <td>${Math.max(requiredQty - stockQty, 0)}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Error details:', error);
+                document.getElementById('itemTableBody').innerHTML =
+                    `<tr><td colspan="5">Error: ${error.message}</td></tr>`;
+            }
+        }
+
+        // Function to update short quantity
+        function updateShortQty(element) {
+            const row = element.closest('tr');
+            const required = parseFloat(row.cells[2].textContent || 0);
+            const stock = parseFloat(row.cells[3].textContent || 0);
+            row.cells[4].textContent = Math.max(required - stock, 0);
+        }
+
+        // Load data when page loads
+        document.addEventListener('DOMContentLoaded', loadProductData);
+
+        // Function to generate the report
+        function generateReport() {
+            window.print();
+        }
+    </script>
+
+</body>
+
+</html>

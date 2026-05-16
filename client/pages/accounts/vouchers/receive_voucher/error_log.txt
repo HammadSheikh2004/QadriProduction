@@ -1,0 +1,1 @@
+2025-05-12 01:00:30 - Error: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'u808919719_factory.receive_voucher_journal' doesn't exist

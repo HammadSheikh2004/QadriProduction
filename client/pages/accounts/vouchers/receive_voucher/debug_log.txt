@@ -1,0 +1,41 @@
+2025-05-12 01:00:20 - POST: Array
+(
+)
+
+2025-05-12 01:00:23 - POST: Array
+(
+    [fetch_bills] => 1
+    [customer_id] => UID-2025-0001
+)
+
+2025-05-12 01:00:30 - POST: Array
+(
+    [action] => add
+    [edit_id] => 
+    [voucher_id] => 1
+    [customer_id] => UID-2025-0001
+    [sales_man_id] => 
+    [bill_no] => 2
+    [date] => 2025-05-12
+    [description] => 
+    [debit_amount] => 192000.00
+    [mode_of_payment] => 4
+    [slip_check_no] => 
+)
+
+2025-05-12 01:04:32 - POST: Array
+(
+)
+
+2025-05-12 01:07:31 - POST: Array
+(
+)
+
+2025-05-12 01:08:02 - POST: Array
+(
+)
+
+2025-05-12 01:15:21 - POST: Array
+(
+)
+

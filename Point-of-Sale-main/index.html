@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Point of Sale System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.18/dist/sweetalert2.min.css">
+    <style>
+ .item-table tbody tr.active-row {
+  background-color: #fff7a5 !important; /* Yellow */
+  transition: background-color 0.2s ease;
+}
+
+</style>
+</head>
+<body>
+    <div class="pos-app-container">
+        
+        <div class="last-invoice-section">
+            <div class="last-invoice-box">
+                <span class="invoice-title">Last Invoice</span>
+                <span class="invoice-detail">Cash Paid: <span id="cashPaid">0</span></span>
+                <span class="invoice-detail">Cash Back: <span id="cashBack">0</span></span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="input-row-1">
+                <div class="input-group date-group">
+                    <input type="date" id="currentDate" class="date-input">
+                    <span class="date-calendar-icon"><i class="fas fa-calendar-alt"></i></span>
+                </div>
+                <div class="input-group client-group">
+                    <span class="input-label">Only Client</span>
+                    <select id="clientSelect" class="client-select">
+                        <option value="walking-customer">Mr. Walking Customer</option>
+                        </select>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button class="btn btn-primary">New</button>
+                <button class="btn btn-primary">Save</button>
+                <button class="btn btn-primary">FT(ItemList)</button>
+                <button class="btn btn-secondary">Previous</button>
+                <button class="btn btn-secondary">Hold # 0/1</button>
+                <button class="btn btn-secondary">Next</button>
+                <button class="btn btn-secondary">Cancel</button>
+                <button class="btn btn-secondary">Other Options</button>
+                <button class="btn btn-success-alt">Auto Qty</button>
+                <button class="btn btn-success-alt">Get Discount</button>
+                <button class="btn btn-success" id="addItemBtn"><i class="fas fa-plus-circle"></i> Add</button>
+                <button class="btn btn-danger" id="deleteAllItemsBtn"><i class="fas fa-minus-circle"></i> Delete</button>
+                <button class="btn btn-secondary">T.p</button>
+            </div>
+
+            <div class="remarks-section">
+                <input type="text" placeholder="Enter Remarks Here" class="remarks-input">
+            </div>
+
+           <div class="item-table-container">
+  <table class="item-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Barcode</th>
+        <th>Item Name</th>
+        <th>Price</th>
+        <th>Qty/Wt</th>
+        <th>Unit</th>
+        <th>Amount</th>
+        <th>Net Amount</th>
+        <th class="action-column"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>#</td>
+        <td><input type="text" class="item-barcode" placeholder="Scan Barcode"></td>
+        <td><input type="text" class="item-name"></td>
+        <td><input type="number" class="item-price"></td>
+        <td><input type="number" class="item-qty" value="1"></td>
+        <td><span class="item-unit">pcs</span></td>
+        <td><input type="number" class="item-amount" readonly></td>
+        <td><input type="number" class="item-netamount" readonly></td>
+        <td><button class="remove-row">❌</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+        </div>
+
+        <div class="app-footer-simple">
+            <div class="footer-total-box">
+                <span class="total-label-simple">Total Items</span>
+                <span class="total-value-simple" id="totalItems">0</span>
+            </div>
+            <div class="footer-total-box">
+                <span class="total-label-simple">T. Qty/Wt</span>
+                <span class="total-value-simple" id="totalQtyWt">0.00</span>
+            </div>
+            <div class="footer-total-box">
+                <span class="total-label-simple">Gross Amount</span>
+                <span class="total-value-simple" id="grossAmount">0.00</span>
+            </div>
+            <div class="footer-total-box net-amount-box">
+                <span class="total-label-simple">Net Amount</span>
+                <span class="total-value-simple net-amount-value" id="netAmount">0.00</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.18/dist/sweetalert2.all.min.js"></script>
+    <script src="script.js"></script>
+<script>
+document.addEventListener('keydown', function(event) {
+    // F10 key (key = 'F10' OR keyCode = 121)
+    if (event.key === 'F10' || event.which === 121) {
+        event.preventDefault(); // Prevent browser default (if any)
+        window.location.href = '/factory/client/pages/entry/sale_return/index.php';
+    }
+});
+</script>
+<script>
+document.addEventListener('keydown', function (event) {
+    if (event.key === '+' || event.key === '=') {
+        event.preventDefault();
+
+        const highlightedRow = document.querySelector('.item-table tbody tr.highlighted-row')
+            || document.querySelector('.item-table tbody tr[data-item-id]');
+
+        if (highlightedRow) {
+            const qtyInput = highlightedRow.querySelector('.item-qty');
+            if (qtyInput) {
+                qtyInput.focus();
+                qtyInput.select(); // Purana number select ho jaye
+            }
+        }
+    }
+});
+
+</script>
+<script>
+    document.addEventListener('input', function (e) {
+    if (e.target.classList.contains('item-barcode')) {
+        const barcode = e.target.value;
+        const row = e.target.closest('tr');
+
+        fetch(`get_product.php?barcode=${encodeURIComponent(barcode)}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.product_name) {
+                    row.querySelector('.item-name').value = data.product_name;
+                    row.querySelector('.item-price').value = data.sale_price;
+                    
+                    const qty = parseFloat(row.querySelector('.item-qty').value) || 1;
+                    const amount = parseFloat(data.sale_price) * qty;
+
+                    row.querySelector('.item-amount').value = amount.toFixed(2);
+                    row.querySelector('.item-netamount').value = amount.toFixed(2);
+                }
+            });
+    }
+
+    if (e.target.classList.contains('item-qty')) {
+        const row = e.target.closest('tr');
+        const price = parseFloat(row.querySelector('.item-price').value) || 0;
+        const qty = parseFloat(e.target.value) || 1;
+        const amount = price * qty;
+
+        row.querySelector('.item-amount').value = amount.toFixed(2);
+        row.querySelector('.item-netamount').value = amount.toFixed(2);
+    }
+});
+
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // 🔄 Auto focus Qty on + key
+    document.addEventListener('keydown', function (event) {
+        if (event.key === '+' || event.key === '=') {
+            event.preventDefault();
+            const highlightedRow = document.querySelector('.item-table tbody tr.highlighted-row')
+                || document.querySelector('.item-table tbody tr');
+            if (highlightedRow) {
+                const qtyInput = highlightedRow.querySelector('.item-qty');
+                if (qtyInput) {
+                    qtyInput.focus();
+                    qtyInput.select();
+                }
+            }
+        }
+
+        // 🔁 F10 redirect
+        if (event.key === 'F10' || event.which === 121) {
+            event.preventDefault();
+            window.location.href = '/factory/client/pages/entry/sale_return/index.php';
+        }
+    });
+
+    // 🔄 Auto highlight active row
+    document.addEventListener('focusin', function (e) {
+        const row = e.target.closest('tr');
+        if (row && row.parentElement.tagName === 'TBODY') {
+            document.querySelectorAll('.item-table tbody tr').forEach(r => r.classList.remove('highlighted-row'));
+            row.classList.add('highlighted-row');
+        }
+    });
+
+    // 🔄 Auto fetch & save logic
+    document.addEventListener('input', function (e) {
+        const row = e.target.closest('tr');
+
+        // Fetch by barcode
+        if (e.target.classList.contains('item-barcode')) {
+            const barcode = e.target.value;
+            fetch(`get_product.php?barcode=${encodeURIComponent(barcode)}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data.product_name) {
+                        row.querySelector('.item-name').value = data.product_name;
+                        row.querySelector('.item-price').value = data.sale_price;
+                        calculateAndSave(row);
+                    }
+                });
+        }
+
+        // Fetch by product name
+        if (e.target.classList.contains('item-name')) {
+            const name = e.target.value;
+            fetch(`get_product.php?name=${encodeURIComponent(name)}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data.barcode) {
+                        row.querySelector('.item-barcode').value = data.barcode;
+                        row.querySelector('.item-price').value = data.sale_price;
+                        calculateAndSave(row);
+                    }
+                });
+        }
+
+        // On quantity change
+        if (e.target.classList.contains('item-qty')) {
+            calculateAndSave(row);
+        }
+    });
+
+    // 🔁 Calculation + Auto-Save
+    function calculateAndSave(row) {
+        const price = parseFloat(row.querySelector('.item-price')?.value || 0);
+        const qty = parseFloat(row.querySelector('.item-qty')?.value || 1);
+        const amount = price * qty;
+
+        row.querySelector('.item-amount').value = amount.toFixed(2);
+        row.querySelector('.item-netamount').value = amount.toFixed(2);
+
+        // Save if valid
+        if (price > 0 && qty > 0) {
+            saveRowToDatabase(row);
+        }
+    }
+
+    // 🔒 Save row to DB
+    function saveRowToDatabase(row) {
+        const barcode = row.querySelector('.item-barcode')?.value || '';
+        const name = row.querySelector('.item-name')?.value || '';
+        const price = parseFloat(row.querySelector('.item-price')?.value || 0);
+        const qty = parseInt(row.querySelector('.item-qty')?.value || 1);
+        const amount = parseFloat(row.querySelector('.item-amount')?.value || 0);
+
+        if (!barcode || !name || price === 0 || qty === 0) return;
+
+        fetch('save_pos_item.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `barcode=${barcode}&product_name=${name}&total_price=${price}&qty=${qty}&amount=${amount}`
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'success') {
+                console.log('Row saved:', barcode);
+            } else {
+                console.error('Error saving row:', data.message);
+            }
+        });
+    }
+
+});
+</script>
+<script>
+document.addEventListener('focusin', function (e) {
+  const row = e.target.closest('tr');
+  if (row && row.closest('tbody')) {
+    // Remove highlight from other rows
+    document.querySelectorAll('.item-table tbody tr').forEach(r => r.classList.remove('active-row'));
+    // Highlight current row
+    row.classList.add('active-row');
+  }
+});
+</script>
+
+</body>
+</html>

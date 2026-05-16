@@ -1,0 +1,15 @@
+2025-05-12 01:00:30 - Form Data: Array
+(
+    [action] => add
+    [edit_id] => 
+    [voucher_id] => 1
+    [customer_id] => UID-2025-0001
+    [sales_man_id] => 
+    [bill_no] => 2
+    [date] => 2025-05-12
+    [description] => 
+    [debit_amount] => 192000.00
+    [mode_of_payment] => 4
+    [slip_check_no] => 
+)
+
